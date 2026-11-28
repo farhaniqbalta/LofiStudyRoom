@@ -104,7 +104,9 @@ final class ArtIndependenceTests: XCTestCase {
         XCTAssertEqual(scene.pet.currentAnimation, "sit")
         XCTAssertEqual(repository.scene.ambient, ScenePack.Ambient(file: "ocean-waves", name: "Waves"))
         XCTAssertTrue(coordinator.hasMusicSkin, "the chest's player")
-        XCTAssertEqual(repository.scene.hotspots?.keys.sorted(), ["computer"], "tapping the chest opens the player")
+        XCTAssertEqual(repository.scene.hotspots?.keys.sorted(), ["computer", "pet"], "tapping the chest opens the player")
+        coordinator.tapped(hotspot: "pet")
+        XCTAssertEqual(scene.pet.currentAnimation, "look", "tapping the cat makes it look back")
         XCTAssertEqual(scene.clock.text.count, 5)
     }
 
