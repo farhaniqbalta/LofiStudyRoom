@@ -29,7 +29,7 @@ Packs are written straight from `raw/` (no `.aseprite` sources yet). The waves f
 | `boy-shirt.png`, `boy-shirtless.png` | The boy, 56×56, desk erased; the shirtless one is an edit of it (same pose) |
 | `boy-shirt-drink.png`, `boy-shirt-rest.png` | Poses, recoloured to `boy-shirt.png`'s palette |
 | `boy-shirt-stretch.png`, `boy-shirt-stretch-big.png` | The stretch as drawn (about 1.2× too small) and scaled back up, 56×70 (used) |
-| `cat-sit.png` | The cat, 32×32: a calico sitting with its back to us, watching the sea |
+| `cat-sit.png`, `cat-sit-slim.png` | The cat, 32×32: a calico sitting with its back to us, watching the sea; the slim one (used) has columns 14 and 15 taken out of the head and 12 and 16 out of the body, so the head is 10 px wide instead of 12 and the hips 14 instead of 16 (the user found it too wide) |
 | `boy-shirtless-drink.png`, `-stretch.png`, `-stretch-big.png`, `-rest.png` | The same poses for the shirtless outfit, snapped to `boy-shirtless.png`'s palette; the stretch scaled up the same way |
 
 ## Scene `SeasideHut01`
