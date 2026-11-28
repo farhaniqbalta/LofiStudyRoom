@@ -98,7 +98,7 @@ json.dump(dict(id=SCENE.lower(), type="scene", artSet=ART_SET, packVersion=1, pe
                           icons=dict(sheet="music_icons.png", frame=dict(w=10, h=10), names=["previous", "play", "pause", "next", "close"]),
                           slots={name: slot(name) for name in skin.SLOTS}, textColor=skin.TEXT_HEX, dimColor=skin.DIM_HEX,
                           notes=dict(sheet="music_notes.png", frame=dict(w=12, h=15), fps=2, anchor="music-notes")),
-               hotspots={"computer": rect(*CHEST)},
+               hotspots={"computer": rect(*CHEST), "pet": rect(*PET)},
                # the boy is drawn in neutral light: cool him at night, warm him in the sunset
                actorTints={"night-on": dict(color="#6C74B0", amount=0.35), "night-off": dict(color="#5A5C8C", amount=0.45),
                            "day-on": dict(color="#FFC896", amount=0.15), "day-off": dict(color="#FFC896", amount=0.15)},
@@ -205,10 +205,14 @@ def ear_twitch(im):                     # the right ear's tip flicks 1 px outwar
 
 cat = read("cat-sit-slim.png")          # cat-sit.png slimmed: columns 14-15 out of the head (rows 0-14), 12 and 16 out of the body
 SIT = [0] * 12 + [1, 1, 2, 2, 1, 0] + [0] * 8 + [3, 0, 0, 3] + [0] * 2   # 32 steps at 4 fps = 8 s
-pack("Pets", "SeasideCat", [cat, tail_lift(cat), tail_sway(cat), ear_twitch(cat)], dict(
+# Tap reaction: it looks back over its shoulder for about 2.5 s (cat-look.png: the turned head on the same body).
+pack("Pets", "SeasideCat", [cat, tail_lift(cat), tail_sway(cat), ear_twitch(cat), read("cat-look.png")], dict(
     type="pet", anchor="pet-spot",
-    animations={"sit": dict(frames=SIT, fps=4)}, fallbackAnimation="sit",
-    provenance="PixelLab create_image_pixen (calico seen from behind, sitting); tail and ear frames made by export.py. " + PROV))
+    animations={"sit": dict(frames=SIT, fps=4),
+                "look": dict(frames=[4, 4, 4, 4, 4, 0], fps=2, loop=False, onTap=True)},
+    fallbackAnimation="sit",
+    provenance="PixelLab create_image_pixen (calico seen from behind, sitting), slimmed; tail and ear frames made by export.py; "
+               "the look-back head from edit_image_pixen on the slim cat, pasted on the unchanged body. " + PROV))
 
 # The clock: set A's digit shapes in lantern amber on a teak bezel drawn by skin.py (same 23x15 size and slots).
 src, dst = os.path.join(ASSETS, "Clocks", "RetroDigital01"), os.path.join(ASSETS, "Clocks", "SeasideClock")

@@ -46,8 +46,21 @@
         0
       ],
       "fps": 4
+    },
+    "look": {
+      "frames": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0
+      ],
+      "fps": 2,
+      "loop": false,
+      "onTap": true
     }
   },
   "fallbackAnimation": "sit",
-  "provenance": "PixelLab create_image_pixen (calico seen from behind, sitting); tail and ear frames made by export.py. Under PixelLab's Terms of Service; job ids in ArtLab/type-e-seaside/prompts.md."
+  "provenance": "PixelLab create_image_pixen (calico seen from behind, sitting), slimmed; tail and ear frames made by export.py; the look-back head from edit_image_pixen on the slim cat, pasted on the unchanged body. Under PixelLab's Terms of Service; job ids in ArtLab/type-e-seaside/prompts.md."
 }
